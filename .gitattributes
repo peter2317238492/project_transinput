@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.png binary
+rime/*.dict.yaml linguist-generated=true
