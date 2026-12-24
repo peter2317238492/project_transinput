@@ -1,0 +1,21 @@
+name: Test TransInput
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node --test
+      - name: Type through librime and verify Space commits
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++ librime-dev
+          bash scripts/smoke-rime.sh
