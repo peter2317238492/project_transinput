@@ -1,0 +1,145 @@
+:root {
+  --ink: #192642;
+  --blue: #3457d9;
+  --muted: #63708b;
+  --line: #e0e6ef;
+  --pale: #edf2ff;
+  font: 15px/1.55 "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: #f6f8fc;
+}
+* { box-sizing: border-box; }
+body, p, h1, h2 { margin: 0; }
+a { text-decoration: none; color: var(--muted); font-size: 14px; }
+input, textarea, button { font: inherit; color: inherit; }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+button:hover:enabled { color: var(--blue); background: var(--pale); }
+a:hover { color: var(--blue); }
+button:disabled { cursor: default; opacity: .55; }
+button:focus-visible, a:focus-visible { outline: 3px solid #87a6ff; outline-offset: 2px; }
+header, .heading, .toolbar, .actions, .brand, .target, .modes, footer, .examples, #examples,
+.input-wrap, #candidates, #parts, .shortcuts { display: flex; align-items: center; }
+header, .toolbar, footer { justify-content: space-between; }
+header {
+  width: min(1080px, 92%);
+  margin: 0 auto;
+  padding: 23px 0;
+}
+.actions { gap: 13px; }
+.brand { font-size: 21px; font-weight: 700; letter-spacing: -.6px; gap: 10px; }
+.brand svg, #copy { color: var(--blue); }
+.text-button { color: var(--muted); }
+main { width: min(820px, 92%); margin: clamp(24px, 5vh, 62px) auto 48px; }
+.heading { gap: 16px; }
+h1 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.6px; line-height: 1.3; }
+.offline { font-size: 13px; color: #13705d; display: flex; align-items: center; gap: 7px; }
+.offline::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #16a680; }
+.intro { color: var(--muted); margin: 10px 0 24px; }
+.panel {
+  --pad: 26px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 20px #152e5807, 0 2px 4px #152e5803;
+  padding: 20px var(--pad) 0;
+}
+.panel:focus-within { border-color: #b2c3f8; box-shadow: 0 6px 26px #203c900b; }
+.modes { gap: 22px; }
+.modes button {
+  padding: 7px 0;
+  border-radius: 0;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  font-size: 15px;
+}
+.modes button:hover:enabled { background: transparent; }
+.modes [aria-pressed=true] { border-color: var(--blue); color: var(--blue); font-weight: 650; }
+.target { font-size: 13px; color: var(--muted); gap: 2px; }
+.target span { margin-right: 8px; }
+.target button { font-weight: 500; padding: 6px 14px; }
+.target [aria-pressed=true] { background: var(--pale); color: #2549c6; font-weight: 650; }
+.input-wrap { margin: 24px 0 12px; gap: 8px; }
+#input {
+  padding: 0;
+  background: transparent;
+  min-width: 0;
+  flex: 1;
+  font-size: clamp(23px, 4vw, 32px);
+  font-weight: 500;
+  line-height: 1.5;
+  caret-color: var(--blue);
+  border: none;
+  outline: none;
+}
+input::placeholder, textarea::placeholder { color: #8b96aa; font-weight: 400; }
+::selection { background: #dce6ff; }
+.icon-button { color: var(--muted); padding: 6px; }
+[hidden] { display: none !important; }
+#parts, #candidates, #examples, .shortcuts { flex-wrap: wrap; }
+#parts { gap: 9px 18px; min-height: 26px; font-size: 13px; color: var(--muted); }
+.part { display: inline-flex; align-items: center; gap: 7px; overflow-wrap: anywhere; }
+.part b { color: var(--ink); font-weight: 500; font-size: 15px; }
+.part small { padding: 1px 6px; font-size: 12px; border-radius: 5px; color: #2e55c3; background: var(--pale); }
+.part[data-src=pinyin] small, .part[data-src=zh] small { color: #05725e; background: #e2f6f0; }
+.part[data-src=romaji] small, .part[data-src=kana] small, .part[data-src=ja] small { background: #f2edff; color: #7544b0; }
+.part[data-src=raw] small { color: var(--muted); background: #eef0f3; }
+#candidates { border-top: 1px solid #ecf0f6; padding: 18px 0; margin-top: 20px; min-height: 86px; gap: 8px; color: var(--muted); }
+.choice { font-size: 18px; gap: 10px; padding: 9px 14px; color: var(--ink); text-align: left; overflow-wrap: anywhere; }
+.choice small { font-size: 13px; opacity: .8; }
+.choice.active, .primary, .choice.active:hover:enabled, .primary:hover:enabled { background: var(--blue); color: white; }
+.primary { padding: 8px 16px; }
+#candidates .raw { font-size: 15px; color: var(--muted); padding: 9px; overflow-wrap: anywhere; }
+.shortcuts {
+  background: #fafbfd;
+  margin: 0 calc(-1 * var(--pad));
+  padding: 13px var(--pad);
+  border-radius: 0 0 18px 18px;
+  gap: 7px 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+kbd { font: inherit; font-size: 12px; display: inline-block; padding: 0 6px; margin-right: 5px; color: #55627c; border: 1px solid #dce1eb; box-shadow: 0 1px #dce1eb; border-radius: 5px; background: white; }
+.examples { margin: 18px 2px 28px; gap: 12px; font-size: 14px; color: var(--muted); align-items: baseline; }
+.examples > span { white-space: nowrap; }
+#examples { gap: 7px; }
+#examples button { font-size: 13px; border: 1px solid #dce3f0; color: #465573; background: #ffffff90; border-radius: 20px; padding: 4px 12px; }
+.output { padding-top: 15px; }
+.output label { font-weight: 600; }
+#copy { background: var(--pale); padding: 6px 13px; }
+textarea { width: 100%; display: block; margin: 12px 0 18px; padding: 0; resize: vertical; border: none; outline: none; min-height: 76px; font-size: 19px; }
+textarea::placeholder { font-size: 15px; }
+footer { gap: 12px; margin: 18px 3px; }
+footer, footer a { font-size: 13px; color: var(--muted); }
+dialog { max-width: min(92%, 480px); color: var(--ink); padding: 28px; border: 0; border-radius: 18px; }
+dialog::backdrop { background: #17234459; }
+dialog p { margin: 14px 0; }
+dialog form { text-align: right; }
+@media (max-width: 600px) {
+  header { padding: 15px 0; }
+  .brand { font-size: 18px; gap: 6px; }
+  .brand svg { width: 29px; }
+  .actions { gap: 4px; }
+  .panel { --pad: 16px; padding-top: 14px; }
+  .target span { display: none; }
+  .target button { padding: 5px 9px; }
+  .modes { gap: 13px; }
+  .modes button { font-size: 14px; }
+  .shortcuts { gap: 8px 12px; font-size: 12px; }
+  .intro { font-size: 14px; margin-bottom: 18px; }
+  .examples { margin-bottom: 20px; gap: 9px; }
+  #examples button { padding: 4px 9px; }
+  .choice { font-size: 17px; }
+  .output textarea { font-size: 17px; }
+  footer a { white-space: nowrap; }
+}
